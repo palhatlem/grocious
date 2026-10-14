@@ -309,7 +309,7 @@ def _month_receipts(ym, with_lines=False):
         for x in r["receipts"]:
             if x["date"].startswith(ym):
                 rec = {"chain": "rema", "id": str(x["id"]), "date": x["date"][:10], "store": x["store"],
-                       "amount": x["amount"], "bonus": 0, "discount": x.get("discount") or 0}
+                       "amount": x["amount"], "bonus": x.get("bonus") or 0, "discount": x.get("discount") or 0}
                 if with_lines:
                     rec["lines"] = rema_lines(int(x["id"]))
                 out.append(rec)
